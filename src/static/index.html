@@ -29,6 +29,10 @@
       </div>
     </header>
 
+    <div class="announcement-banner" role="status" aria-live="polite">
+      📢 Activity registration is open until the end of the month. Don't lose your spot!
+    </div>
+
     <main>
       <section id="activities-container">
         <div class="main-content-layout">
@@ -37,8 +41,9 @@
             <h3>Filter Activities</h3>
             <!-- Search Box -->
             <div class="search-box">
+              <label class="sr-only" for="activity-search">Search activities</label>
               <input type="text" id="activity-search" placeholder="Search activities..." />
-              <button id="search-button" aria-label="Search">
+              <button id="search-button" type="button" aria-label="Search">
                 <span class="search-icon">🔍</span>
               </button>
             </div>
@@ -46,12 +51,12 @@
             <div class="filter-container">
               <div class="filter-label">Filter by category:</div>
               <div class="category-filters" id="category-filters">
-                <button class="category-filter active" data-category="all">All</button>
-                <button class="category-filter" data-category="sports">Sports</button>
-                <button class="category-filter" data-category="arts">Arts</button>
-                <button class="category-filter" data-category="academic">Academic</button>
-                <button class="category-filter" data-category="community">Community</button>
-                <button class="category-filter" data-category="technology">Technology</button>
+                <button class="category-filter active" data-category="all" type="button" aria-pressed="true">All</button>
+                <button class="category-filter" data-category="sports" type="button" aria-pressed="false">Sports</button>
+                <button class="category-filter" data-category="arts" type="button" aria-pressed="false">Arts</button>
+                <button class="category-filter" data-category="academic" type="button" aria-pressed="false">Academic</button>
+                <button class="category-filter" data-category="community" type="button" aria-pressed="false">Community</button>
+                <button class="category-filter" data-category="technology" type="button" aria-pressed="false">Technology</button>
               </div>
             </div>
 
@@ -59,14 +64,14 @@
             <div class="filter-container day-filter-container">
               <div class="filter-label">Filter by day:</div>
               <div class="day-filters" id="day-filters">
-                <button class="day-filter active" data-day="">All Days</button>
-                <button class="day-filter" data-day="Monday">Monday</button>
-                <button class="day-filter" data-day="Tuesday">Tuesday</button>
-                <button class="day-filter" data-day="Wednesday">Wednesday</button>
-                <button class="day-filter" data-day="Thursday">Thursday</button>
-                <button class="day-filter" data-day="Friday">Friday</button>
-                <button class="day-filter" data-day="Saturday">Saturday</button>
-                <button class="day-filter" data-day="Sunday">Sunday</button>
+                <button class="day-filter active" data-day="" type="button" aria-pressed="true">All Days</button>
+                <button class="day-filter" data-day="Monday" type="button" aria-pressed="false">Monday</button>
+                <button class="day-filter" data-day="Tuesday" type="button" aria-pressed="false">Tuesday</button>
+                <button class="day-filter" data-day="Wednesday" type="button" aria-pressed="false">Wednesday</button>
+                <button class="day-filter" data-day="Thursday" type="button" aria-pressed="false">Thursday</button>
+                <button class="day-filter" data-day="Friday" type="button" aria-pressed="false">Friday</button>
+                <button class="day-filter" data-day="Saturday" type="button" aria-pressed="false">Saturday</button>
+                <button class="day-filter" data-day="Sunday" type="button" aria-pressed="false">Sunday</button>
               </div>
             </div>
 
@@ -74,10 +79,10 @@
             <div class="filter-container time-filter-container">
               <div class="filter-label">Filter by time:</div>
               <div class="time-filters">
-                <button class="time-filter active" data-time="">All Times</button>
-                <button class="time-filter" data-time="morning">Before School</button>
-                <button class="time-filter" data-time="afternoon">After School</button>
-                <button class="time-filter" data-time="weekend">Weekend</button>
+                <button class="time-filter active" data-time="" type="button" aria-pressed="true">All Times</button>
+                <button class="time-filter" data-time="morning" type="button" aria-pressed="false">Before School</button>
+                <button class="time-filter" data-time="afternoon" type="button" aria-pressed="false">After School</button>
+                <button class="time-filter" data-time="weekend" type="button" aria-pressed="false">Weekend</button>
               </div>
             </div>
           </aside>
@@ -88,7 +93,7 @@
               <!-- Activities will be loaded here -->
               <p>Loading activities...</p>
             </div>
-            <div id="message" class="hidden message"></div>
+            <div id="message" class="hidden message" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -99,10 +104,10 @@
     </footer>
 
     <!-- Registration Modal -->
-    <div id="registration-modal" class="modal hidden">
+    <div id="registration-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="registration-title">
       <div class="modal-content">
-        <span class="close-modal">&times;</span>
-        <h3>Register for <span id="modal-activity-name"></span></h3>
+        <button class="close-modal" type="button" aria-label="Close registration dialog">&times;</button>
+        <h3 id="registration-title">Register for <span id="modal-activity-name"></span></h3>
         <form id="signup-form">
           <div class="form-group">
             <label for="email">Student Email:</label>
@@ -115,10 +120,10 @@
     </div>
 
     <!-- Login Modal -->
-    <div id="login-modal" class="modal hidden">
+    <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
       <div class="modal-content">
-        <span class="close-login-modal">&times;</span>
-        <h3>Teacher Login</h3>
+        <button class="close-login-modal" type="button" aria-label="Close login dialog">&times;</button>
+        <h3 id="login-title">Teacher Login</h3>
         <form id="login-form">
           <div class="form-group">
             <label for="username">Username:</label>
@@ -130,7 +135,7 @@
           </div>
           <button type="submit">Login</button>
         </form>
-        <div id="login-message" class="hidden message"></div>
+        <div id="login-message" class="hidden message" aria-live="polite"></div>
       </div>
     </div>
 
